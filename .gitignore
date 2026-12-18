@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Docker / data volumes
+pgdata/
+n8ndata/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code: configuracion local del autor, NO se versiona
+.claude/
+CLAUDE.local.md
+
+# Material de referencia y entregables comprimidos (no son parte del repo)
+_reference/
+_entrega/
+*.zip
