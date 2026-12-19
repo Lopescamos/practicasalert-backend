@@ -1,0 +1,39 @@
+[importlinter]
+root_package = filtering
+include_external_packages = True
+
+[importlinter:contract:layers]
+name = Layers of DDD point inward
+type = layers
+layers =
+    filtering.main
+    filtering.interfaces
+    filtering.infrastructure
+    filtering.application
+    filtering.domain
+    filtering.kernel
+
+[importlinter:contract:domain-pure]
+name = Domain does not depend on frameworks
+type = forbidden
+source_modules =
+    filtering.domain
+forbidden_modules =
+    bs4
+    fastapi
+    httpx
+    pydantic
+    sqlalchemy
+
+[importlinter:contract:application-pure]
+name = Application does not depend on infrastructure or interfaces
+type = forbidden
+source_modules =
+    filtering.application
+forbidden_modules =
+    filtering.infrastructure
+    filtering.interfaces
+    fastapi
+    sqlalchemy
+    httpx
+    bs4
