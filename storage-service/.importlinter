@@ -1,0 +1,41 @@
+[importlinter]
+root_package = storage
+include_external_packages = True
+
+[importlinter:contract:layers]
+name = Layers of DDD point inward
+type = layers
+layers =
+    storage.main
+    storage.interfaces
+    storage.infrastructure
+    storage.application
+    storage.domain
+    storage.kernel
+
+[importlinter:contract:domain-pure]
+name = Domain does not depend on frameworks
+type = forbidden
+source_modules =
+    storage.domain
+forbidden_modules =
+    alembic
+    bs4
+    fastapi
+    httpx
+    psycopg
+    pydantic
+    sqlalchemy
+
+[importlinter:contract:application-pure]
+name = Application does not depend on infrastructure or interfaces
+type = forbidden
+source_modules =
+    storage.application
+forbidden_modules =
+    storage.infrastructure
+    storage.interfaces
+    fastapi
+    sqlalchemy
+    httpx
+    bs4
