@@ -26,6 +26,9 @@ jobs:
       - name: Install Poetry
         run: pipx install poetry==2.1.1
 
+      - name: Use Python 3.12 environment
+        run: poetry env use "3.12"
+
       - name: Install dependencies
         run: poetry install --no-interaction
 
