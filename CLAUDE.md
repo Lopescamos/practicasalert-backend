@@ -302,7 +302,7 @@ build(storage-service): run alembic upgrade head on container start
   - **Por qué** (si no es obvio).
   - **Cómo probarlo** (comandos o endpoints).
 - CI en verde es requisito.
-- Merge por **squash** (la historia de `develop` queda limpia, un commit por PR).
+- Merge por **merge commit** (no squash): conserva los commits progresivos de la rama en `develop`/`main` y agrega un commit de merge por PR.
 - Se borra la rama al mergear.
 
 ### 8.4 Releases y hotfixes
@@ -340,7 +340,7 @@ El objetivo es que el log de `develop` cuente la historia del proyecto fase por 
    ```
 2. **Trabajo en commits pequeños y atómicos** dentro de la rama.
 3. **Push a la rama remota** cuando quiera respaldar o abrir el PR (`git push -u origin feature/storage-service-add-kpis`).
-4. **Abro el PR hacia `develop`**, verifico CI y hago squash merge.
+4. **Abro el PR hacia `develop`**, verifico CI y hago merge commit (no squash).
 5. **Borro la rama** local y remota (`git branch -d feature/storage-service-add-kpis` y `git push origin --delete feature/storage-service-add-kpis`).
 6. **Actualizo `develop` local** (`git switch develop && git pull`).
 7. Paso a la siguiente rama.
